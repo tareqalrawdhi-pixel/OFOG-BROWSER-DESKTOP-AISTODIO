@@ -1,4 +1,4 @@
-name: Build OFOG Browser Desktop (Phase 1)
+name: Build OFOG Browser Desktop
 
 on:
   push:
@@ -11,6 +11,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Unpack uploaded project ZIP if present
+        shell: pwsh
+        run: |
+          $zips = Get-ChildItem -Path . -Filter "ofog-browser-desktop*.zip" | Sort-Object Name -Descending
+          if ($zips.Count -gt 0) {
+            $zip = $zips[0]
+            Write-Host "Unpacking $($zip.Name)..."
+            $tmp = Join-Path $env:RUNNER_TEMP "ofog_unpack"
+            if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
+            Expand-Archive -Path $zip.FullName -DestinationPath $tmp -Force
+            $pkg = Get-ChildItem -Path $tmp -Filter "package.json" -Recurse | Select-Object -First 1
+            if (-not $pkg) { throw "package.json not found inside $($zip.Name)" }
+            $srcRoot = $pkg.Directory.FullName
+            if (Test-Path "src") { Remove-Item "src" -Recurse -Force }
+            if (Test-Path "src-tauri\src") { Remove-Item "src-tauri\src" -Recurse -Force }
+            if (Test-Path "src-tauri\capabilities") { Remove-Item "src-tauri\capabilities" -Recurse -Force }
+            Get-ChildItem -Path $srcRoot -Force | Where-Object { $_.Name -ne ".git" -and $_.Name -ne ".github" } | ForEach-Object {
+              Copy-Item -Path $_.FullName -Destination . -Recurse -Force
+            }
+          }
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -61,7 +82,7 @@ jobs:
       - name: Upload ofog-browser.exe
         uses: actions/upload-artifact@v4
         with:
-          name: ofog-browser-phase1-x64
+          name: ofog-browser-windows-x64
           path: src-tauri/target/release/ofog-browser.exe
           if-no-files-found: error
           retention-days: 7
