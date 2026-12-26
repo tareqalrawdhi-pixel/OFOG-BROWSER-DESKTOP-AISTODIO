@@ -26,11 +26,17 @@ jobs:
             if (-not $pkg) { throw "package.json not found inside $($zip.Name)" }
             $srcRoot = $pkg.Directory.FullName
             if (Test-Path "src") { Remove-Item "src" -Recurse -Force }
-            if (Test-Path "src-tauri\src") { Remove-Item "src-tauri\src" -Recurse -Force }
-            if (Test-Path "src-tauri\capabilities") { Remove-Item "src-tauri\capabilities" -Recurse -Force }
+            if (Test-Path "src-tauri") { Remove-Item "src-tauri" -Recurse -Force }
             Get-ChildItem -Path $srcRoot -Force | Where-Object { $_.Name -ne ".git" -and $_.Name -ne ".github" } | ForEach-Object {
               Copy-Item -Path $_.FullName -Destination . -Recurse -Force
             }
+            if (-not (Test-Path "src/components/HomeScreen.tsx")) {
+              throw "Missing src/components/HomeScreen.tsx after unpack!"
+            }
+            Write-Host "Unpacked cleanly! Files in src:"
+            Get-ChildItem -Path "src" -Recurse -File | ForEach-Object { Write-Host " - $($_.FullName)" }
+          } else {
+            Write-Host "No project ZIP found, using repository files directly."
           }
 
       - name: Setup Node.js
