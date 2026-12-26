@@ -25,262 +25,270 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
   { code: "pl", nativeName: "Polski", dir: "ltr" }
 ];
 
-export interface Phase1Strings {
-  title: string;
-  subtitle: string;
-  phaseBadge: string;
+export interface BrowserStrings {
+  homeTitle: string;
+  incognitoTitle: string;
+  newTab: string;
+  newIncognito: string;
+  newGroup: string;
+  restoreTab: string;
+  searchPlaceholder: string;
+  quickAccess: string;
+  addQuickDial: string;
+  resetDefaults: string;
+  servicesTitle: string;
+  servicesSubtitle: string;
+  bookmarks: string;
+  history: string;
+  groups: string;
+  settings: string;
+  openExternal: string;
+  profile1: string;
+  profile2: string;
+  incognitoBadge: string;
+  clearHistory: string;
+  emptyBookmarks: string;
+  emptyHistory: string;
+  emptyGroups: string;
+  groupNamePrompt: string;
+  createGroup: string;
+  ungroup: string;
+  closeGroup: string;
+  pinTab: string;
+  unpinTab: string;
+  addToGroup: string;
+  removeFromGroup: string;
   themeLabel: string;
-  themeSystem: string;
-  themeDarkHorizon: string;
-  themeLightElegance: string;
-  themeModernMidnight: string;
   languageLabel: string;
-  directionLabel: string;
-  coreStatusReady: string;
-  pathsHeader: string;
-  nextPhaseHint: string;
+  searchEngineLabel: string;
+  comingInNextPhase: string;
+  save: string;
+  cancel: string;
+  titleLabel: string;
+  urlLabel: string;
+  ofogOfficialSite: string;
+  quranMadinah: string;
+  svcAi: string;
+  svcVideoSub: string;
+  svcModels: string;
+  svcNews: string;
+  svcSports: string;
+  svcMovies: string;
+  svcGames: string;
+  svcShopping: string;
+  svcDownloads: string;
+  svcVpn: string;
+  svcRate: string;
+  svcAbout: string;
 }
 
-const DICT: Record<LangCode, Phase1Strings> = {
-  ar: {
-    title: "متصفح أُفق للكمبيوتر — OFOG Browser",
-    subtitle: "الهندسة الأساسية جاهزة (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "المرحلة 1: البنية الأساسية",
-    themeLabel: "المظهر (Theme)",
-    themeSystem: "تلقائي (نظام Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "اللغة (16 لغة)",
-    directionLabel: "اتجاه الواجهة",
-    coreStatusReady: "النواة المحلية والملفات جاهزة ✓",
-    pathsHeader: "مسارات البيئة المحلية",
-    nextPhaseHint: "بعد التأكد من الثيمات واللغات والبناء، ننتقل للمرحلة 2 (التبويبات والمجموعات ومحرك WebView2)."
-  },
-  en: {
-    title: "OFOG Browser for Windows",
-    subtitle: "Core architecture ready (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Phase 1: Foundation",
-    themeLabel: "Theme",
-    themeSystem: "System (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Language (16 Languages)",
-    directionLabel: "Layout Direction",
-    coreStatusReady: "Rust core & storage paths ready ✓",
-    pathsHeader: "Local Environment Paths",
-    nextPhaseHint: "Once verified, we proceed to Phase 2 (Tabs, Tab Groups & WebView2 integration)."
-  },
+const AR: BrowserStrings = {
+  homeTitle: "الصفحة الرئيسية",
+  incognitoTitle: "تصفح خفي",
+  newTab: "تبويب جديد",
+  newIncognito: "تصفح خفي",
+  newGroup: "مجموعة جديدة",
+  restoreTab: "استعادة المغلق",
+  searchPlaceholder: "ابحث أو أدخل عنوان موقع... (Ctrl+L)",
+  quickAccess: "الوصول السريع",
+  addQuickDial: "إضافة اختصار",
+  resetDefaults: "استعادة الافتراضي",
+  servicesTitle: "خدمات أُفق",
+  servicesSubtitle: "كل الأدوات والمحتوى في مكان واحد",
+  bookmarks: "المفضلة",
+  history: "السجل",
+  groups: "المجموعات",
+  settings: "الإعدادات",
+  openExternal: "فتح في متصفح النظام",
+  profile1: "الحساب 1",
+  profile2: "الحساب 2",
+  incognitoBadge: "خفي",
+  clearHistory: "مسح السجل",
+  emptyBookmarks: "لا توجد صفحات محفوظة في المفضلة بعد.",
+  emptyHistory: "سجل التصفح فارغ حالياً.",
+  emptyGroups: "لا توجد مجموعات تبويبات بعد. أنشئ مجموعة أو أضف تبويباً إليها.",
+  groupNamePrompt: "اسم المجموعة",
+  createGroup: "إنشاء المجموعة",
+  ungroup: "فك المجموعة",
+  closeGroup: "إغلاق المجموعة",
+  pinTab: "تثبيت التبويب",
+  unpinTab: "إلغاء التثبيت",
+  addToGroup: "إضافة إلى مجموعة",
+  removeFromGroup: "إخراج من المجموعة",
+  themeLabel: "المظهر (Theme)",
+  languageLabel: "لغة الواجهة (16 لغة)",
+  searchEngineLabel: "محرك البحث الافتراضي",
+  comingInNextPhase: "سيتم تفعيل هذه الخدمة بالكامل في المراحل القادمة (3–7).",
+  save: "حفظ",
+  cancel: "إلغاء",
+  titleLabel: "الاسم",
+  urlLabel: "الرابط",
+  ofogOfficialSite: "موقع أُفق الرسمي",
+  quranMadinah: "مصحف المدينة",
+  svcAi: "مساعد AI",
+  svcVideoSub: "ترجمة فيديو",
+  svcModels: "نماذج الترجمة",
+  svcNews: "الأخبار",
+  svcSports: "الرياضة",
+  svcMovies: "أفلام وأنمي",
+  svcGames: "الألعاب",
+  svcShopping: "التسوق",
+  svcDownloads: "التنزيلات",
+  svcVpn: "أُفق VPN",
+  svcRate: "قيّم أُفق",
+  svcAbout: "عن المطور"
+};
+
+const EN: BrowserStrings = {
+  homeTitle: "Home",
+  incognitoTitle: "Incognito",
+  newTab: "New Tab",
+  newIncognito: "Incognito Tab",
+  newGroup: "New Group",
+  restoreTab: "Reopen Closed",
+  searchPlaceholder: "Search or enter URL... (Ctrl+L)",
+  quickAccess: "Quick Access",
+  addQuickDial: "Add Shortcut",
+  resetDefaults: "Reset Defaults",
+  servicesTitle: "OFOG Services",
+  servicesSubtitle: "All tools & hubs in one place",
+  bookmarks: "Bookmarks",
+  history: "History",
+  groups: "Tab Groups",
+  settings: "Settings",
+  openExternal: "Open in System Browser",
+  profile1: "Profile 1",
+  profile2: "Profile 2",
+  incognitoBadge: "Private",
+  clearHistory: "Clear History",
+  emptyBookmarks: "No bookmarks saved yet.",
+  emptyHistory: "Browsing history is empty.",
+  emptyGroups: "No tab groups yet. Create one to organize tabs.",
+  groupNamePrompt: "Group Name",
+  createGroup: "Create Group",
+  ungroup: "Ungroup",
+  closeGroup: "Close Group",
+  pinTab: "Pin Tab",
+  unpinTab: "Unpin Tab",
+  addToGroup: "Add to Group",
+  removeFromGroup: "Remove from Group",
+  themeLabel: "Appearance Theme",
+  languageLabel: "Interface Language (16)",
+  searchEngineLabel: "Default Search Engine",
+  comingInNextPhase: "This module will be activated in Phases 3–7.",
+  save: "Save",
+  cancel: "Cancel",
+  titleLabel: "Title",
+  urlLabel: "URL",
+  ofogOfficialSite: "OFOG Official",
+  quranMadinah: "Quran Madinah",
+  svcAi: "AI Assistant",
+  svcVideoSub: "Video Translate",
+  svcModels: "Local Models",
+  svcNews: "News",
+  svcSports: "Sports",
+  svcMovies: "Movies & Anime",
+  svcGames: "Games",
+  svcShopping: "Shopping",
+  svcDownloads: "Downloads",
+  svcVpn: "OFOG VPN",
+  svcRate: "Rate OFOG",
+  svcAbout: "About"
+};
+
+const OVERRIDES: Partial<Record<LangCode, Partial<BrowserStrings>>> = {
   es: {
-    title: "OFOG Browser para Windows",
-    subtitle: "Arquitectura base lista (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Fase 1: Arquitectura Base",
-    themeLabel: "Tema",
-    themeSystem: "Sistema (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Idioma (16 Idiomas)",
-    directionLabel: "Dirección",
-    coreStatusReady: "Núcleo Rust y rutas listos ✓",
-    pathsHeader: "Rutas locales",
-    nextPhaseHint: "Listo para avanzar a la Fase 2 (Pestañas y motor WebView2)."
+    homeTitle: "Inicio", newTab: "Nueva pestaña", newIncognito: "Incógnito", newGroup: "Nuevo grupo",
+    searchPlaceholder: "Buscar o escribir URL... (Ctrl+L)", quickAccess: "Acceso rápido",
+    servicesTitle: "Servicios OFOG", bookmarks: "Marcadores", history: "Historial",
+    groups: "Grupos", settings: "Ajustes", openExternal: "Abrir en navegador del sistema",
+    themeLabel: "Tema", languageLabel: "Idioma", searchEngineLabel: "Buscador"
   },
   fr: {
-    title: "OFOG Browser pour Windows",
-    subtitle: "Architecture de base prête (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Phase 1 : Fondation",
-    themeLabel: "Thème",
-    themeSystem: "Système (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Langue (16 langues)",
-    directionLabel: "Direction",
-    coreStatusReady: "Noyau Rust et chemins prêts ✓",
-    pathsHeader: "Chemins locaux",
-    nextPhaseHint: "Prêt pour la Phase 2 (Onglets, groupes et WebView2)."
+    homeTitle: "Accueil", newTab: "Nouvel onglet", newIncognito: "Privé", newGroup: "Nouveau groupe",
+    searchPlaceholder: "Rechercher ou saisir une URL... (Ctrl+L)", quickAccess: "Accès rapide",
+    servicesTitle: "Services OFOG", bookmarks: "Favoris", history: "Historique",
+    groups: "Groupes", settings: "Paramètres", openExternal: "Ouvrir dans le navigateur système",
+    themeLabel: "Thème", languageLabel: "Langue", searchEngineLabel: "Moteur de recherche"
   },
   de: {
-    title: "OFOG Browser für Windows",
-    subtitle: "Basisarchitektur bereit (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Phase 1: Fundament",
-    themeLabel: "Design",
-    themeSystem: "System (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Sprache (16 Sprachen)",
-    directionLabel: "Ausrichtung",
-    coreStatusReady: "Rust-Kern & Pfade bereit ✓",
-    pathsHeader: "Lokale Pfade",
-    nextPhaseHint: "Bereit für Phase 2 (Tabs, Gruppen & WebView2)."
+    homeTitle: "Start", newTab: "Neuer Tab", newIncognito: "Inkognito", newGroup: "Neue Gruppe",
+    searchPlaceholder: "Suchen oder URL eingeben... (Ctrl+L)", quickAccess: "Schnellzugriff",
+    servicesTitle: "OFOG-Dienste", bookmarks: "Lesezeichen", history: "Verlauf",
+    groups: "Gruppen", settings: "Einstellungen", openExternal: "Im Systembrowser öffnen",
+    themeLabel: "Design", languageLabel: "Sprache", searchEngineLabel: "Suchmaschine"
   },
   tr: {
-    title: "Windows için OFOG Browser",
-    subtitle: "Temel mimari hazır (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Aşama 1: Temel Yapı",
-    themeLabel: "Tema",
-    themeSystem: "Sistem (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Dil (16 Dil)",
-    directionLabel: "Yön",
-    coreStatusReady: "Rust çekirdeği ve yollar hazır ✓",
-    pathsHeader: "Yerel Dizinler",
-    nextPhaseHint: "Aşama 2'ye (Sekmeler ve WebView2) geçmeye hazır."
+    homeTitle: "Ana Sayfa", newTab: "Yeni Sekme", newIncognito: "Gizli", newGroup: "Yeni Grup",
+    searchPlaceholder: "Ara veya URL gir... (Ctrl+L)", quickAccess: "Hızlı Erişim",
+    servicesTitle: "OFOG Hizmetleri", bookmarks: "Yer İmleri", history: "Geçmiş",
+    groups: "Gruplar", settings: "Ayarlar", openExternal: "Sistem Tarayıcısında Aç",
+    themeLabel: "Tema", languageLabel: "Dil", searchEngineLabel: "Arama Motoru"
   },
   ru: {
-    title: "OFOG Browser для Windows",
-    subtitle: "Базовая архитектура готова (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Этап 1: Основа",
-    themeLabel: "Тема",
-    themeSystem: "Система (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Язык (16 языков)",
-    directionLabel: "Направление",
-    coreStatusReady: "Ядро Rust и пути готовы ✓",
-    pathsHeader: "Локальные пути",
-    nextPhaseHint: "Готово к Этапу 2 (Вкладки, группы и WebView2)."
+    homeTitle: "Главная", newTab: "Новая вкладка", newIncognito: "Инкогнито", newGroup: "Новая группа",
+    searchPlaceholder: "Поиск или адрес сайта... (Ctrl+L)", quickAccess: "Быстрый доступ",
+    servicesTitle: "Сервисы OFOG", bookmarks: "Закладки", history: "История",
+    groups: "Группы", settings: "Настройки", openExternal: "Открыть в системном браузере",
+    themeLabel: "Тема", languageLabel: "Язык", searchEngineLabel: "Поиск"
   },
   zh: {
-    title: "OFOG Browser Windows 版",
-    subtitle: "核心架构已就绪 (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "第 1 阶段：基础架构",
-    themeLabel: "主题",
-    themeSystem: "跟随 Windows 系统",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "语言（16 种语言）",
-    directionLabel: "布局方向",
-    coreStatusReady: "Rust 内核与本地目录已就绪 ✓",
-    pathsHeader: "本地环境路径",
-    nextPhaseHint: "验证完成后进入第 2 阶段（标签页、分组与 WebView2 集成）。"
+    homeTitle: "主页", newTab: "新建标签页", newIncognito: "无痕模式", newGroup: "新建分组",
+    searchPlaceholder: "搜索或输入网址... (Ctrl+L)", quickAccess: "快速访问",
+    servicesTitle: "OFOG 服务中心", bookmarks: "书签", history: "历史记录",
+    groups: "标签分组", settings: "设置", openExternal: "在系统浏览器中打开",
+    themeLabel: "主题", languageLabel: "语言", searchEngineLabel: "搜索引擎"
   },
   ja: {
-    title: "OFOG Browser Windows版",
-    subtitle: "基本アーキテクチャ準備完了 (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "フェーズ 1: 基盤構築",
-    themeLabel: "テーマ",
-    themeSystem: "システム (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "言語 (16言語)",
-    directionLabel: "表示方向",
-    coreStatusReady: "Rust コア＆パス準備完了 ✓",
-    pathsHeader: "ローカルパス",
-    nextPhaseHint: "確認後、フェーズ 2（タブ管理・WebView2統合）へ進みます。"
+    homeTitle: "ホーム", newTab: "新しいタブ", newIncognito: "シークレット", newGroup: "新規グループ",
+    searchPlaceholder: "検索またはURLを入力... (Ctrl+L)", quickAccess: "クイックアクセス",
+    servicesTitle: "OFOG サービス", bookmarks: "ブックマーク", history: "履歴",
+    groups: "グループ", settings: "設定", openExternal: "既定のブラウザで開く",
+    themeLabel: "テーマ", languageLabel: "言語", searchEngineLabel: "検索エンジン"
   },
   ko: {
-    title: "OFOG Browser Windows",
-    subtitle: "핵심 아키텍처 준비 완료 (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "1단계: 기본 구조",
-    themeLabel: "테마",
-    themeSystem: "시스템 (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "언어 (16개 언어)",
-    directionLabel: "레이아웃 방향",
-    coreStatusReady: "Rust 코어 및 경로 준비 완료 ✓",
-    pathsHeader: "로컬 경로",
-    nextPhaseHint: "확인 후 2단계(탭, 그룹 및 WebView2 통합)로 진행합니다."
+    homeTitle: "홈", newTab: "새 탭", newIncognito: "시크릿", newGroup: "새 그룹",
+    searchPlaceholder: "검색 또는 URL 입력... (Ctrl+L)", quickAccess: "빠른 실행",
+    servicesTitle: "OFOG 서비스", bookmarks: "북마크", history: "방문 기록",
+    groups: "탭 그룹", settings: "설정", openExternal: "시스템 브라우저에서 열기",
+    themeLabel: "테마", languageLabel: "언어", searchEngineLabel: "검색 엔진"
   },
   pt: {
-    title: "OFOG Browser para Windows",
-    subtitle: "Arquitetura base pronta (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Fase 1: Fundação",
-    themeLabel: "Tema",
-    themeSystem: "Sistema (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Idioma (16 idiomas)",
-    directionLabel: "Direção",
-    coreStatusReady: "Núcleo Rust e caminhos prontos ✓",
-    pathsHeader: "Caminhos locais",
-    nextPhaseHint: "Pronto para a Fase 2 (Abas, grupos e WebView2)."
+    homeTitle: "Início", newTab: "Nova aba", newIncognito: "Anônima", newGroup: "Novo grupo",
+    searchPlaceholder: "Pesquisar ou digitar URL... (Ctrl+L)", quickAccess: "Acesso rápido",
+    servicesTitle: "Serviços OFOG", bookmarks: "Favoritos", history: "Histórico",
+    groups: "Grupos", settings: "Configurações", openExternal: "Abrir no navegador do sistema",
+    themeLabel: "Tema", languageLabel: "Idioma", searchEngineLabel: "Buscador"
   },
   it: {
-    title: "OFOG Browser per Windows",
-    subtitle: "Architettura di base pronta (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Fase 1: Fondamenta",
-    themeLabel: "Tema",
-    themeSystem: "Sistema (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Lingua (16 lingue)",
-    directionLabel: "Direzione",
-    coreStatusReady: "Core Rust e percorsi pronti ✓",
-    pathsHeader: "Percorsi locali",
-    nextPhaseHint: "Pronto per la Fase 2 (Schede, gruppi e WebView2)."
+    homeTitle: "Home", newTab: "Nuova scheda", newIncognito: "Incognito", newGroup: "Nuovo gruppo",
+    searchPlaceholder: "Cerca o inserisci URL... (Ctrl+L)", quickAccess: "Accesso rapido",
+    servicesTitle: "Servizi OFOG", bookmarks: "Segnalibri", history: "Cronologia",
+    groups: "Gruppi", settings: "Impostazioni", openExternal: "Apri nel browser di sistema"
   },
   hi: {
-    title: "OFOG Browser Windows",
-    subtitle: "मुख्य आर्किटेक्चर तैयार (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "चरण 1: आधारभूत संरचना",
-    themeLabel: "थीम",
-    themeSystem: "सिस्टम (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "भाषा (16 भाषाएँ)",
-    directionLabel: "दिशा",
-    coreStatusReady: "Rust कोर और पथ तैयार ✓",
-    pathsHeader: "स्थानीय पथ",
-    nextPhaseHint: "सत्यापन के बाद चरण 2 (टैब और WebView2) शुरू होगा।"
+    homeTitle: "होम", newTab: "नया टैब", newIncognito: "गुप्त टैब", newGroup: "नया समूह",
+    searchPlaceholder: "खोजें या URL दर्ज करें... (Ctrl+L)", quickAccess: "त्वरित पहुँच",
+    servicesTitle: "OFOG सेवाएँ", bookmarks: "बुकमार्क", history: "इतिहास",
+    groups: "टैब समूह", settings: "सेटिंग्स", openExternal: "सिस्टम ब्राउज़र में खोलें"
   },
   id: {
-    title: "OFOG Browser untuk Windows",
-    subtitle: "Arsitektur inti siap (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Tahap 1: Fondasi",
-    themeLabel: "Tema",
-    themeSystem: "Sistem (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Bahasa (16 Bahasa)",
-    directionLabel: "Arah Tata Letak",
-    coreStatusReady: "Inti Rust & folder siap ✓",
-    pathsHeader: "Lokasi Lokal",
-    nextPhaseHint: "Siap lanjut ke Tahap 2 (Tab, Grup & WebView2)."
+    homeTitle: "Beranda", newTab: "Tab Baru", newIncognito: "Penyamaran", newGroup: "Grup Baru",
+    searchPlaceholder: "Cari atau masukkan URL... (Ctrl+L)", quickAccess: "Akses Cepat",
+    servicesTitle: "Layanan OFOG", bookmarks: "Bookmark", history: "Riwayat",
+    groups: "Grup Tab", settings: "Pengaturan", openExternal: "Buka di Browser Sistem"
   },
   nl: {
-    title: "OFOG Browser voor Windows",
-    subtitle: "Basisarchitectuur gereed (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Fase 1: Basis",
-    themeLabel: "Thema",
-    themeSystem: "Systeem (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Taal (16 talen)",
-    directionLabel: "Richting",
-    coreStatusReady: "Rust-kern en mappen gereed ✓",
-    pathsHeader: "Lokale paden",
-    nextPhaseHint: "Klaar voor Fase 2 (Tabbladen, groepen en WebView2)."
+    homeTitle: "Start", newTab: "Nieuw tabblad", newIncognito: "Incognito", newGroup: "Nieuwe groep",
+    searchPlaceholder: "Zoeken of URL invoeren... (Ctrl+L)", quickAccess: "Snelle toegang",
+    servicesTitle: "OFOG-diensten", bookmarks: "Bladwijzers", history: "Geschiedenis",
+    groups: "Groepen", settings: "Instellingen", openExternal: "Openen in systeembrowser"
   },
   pl: {
-    title: "OFOG Browser dla Windows",
-    subtitle: "Architektura bazowa gotowa (Tauri v2 + Rust + WebView2)",
-    phaseBadge: "Etap 1: Fundament",
-    themeLabel: "Motyw",
-    themeSystem: "System (Windows)",
-    themeDarkHorizon: "Dark Horizon",
-    themeLightElegance: "Light Elegance",
-    themeModernMidnight: "Modern Midnight",
-    languageLabel: "Język (16 języków)",
-    directionLabel: "Kierunek",
-    coreStatusReady: "Rdzeń Rust i ścieżki gotowe ✓",
-    pathsHeader: "Ścieżki lokalne",
-    nextPhaseHint: "Gotowe do Etapu 2 (Karty, grupy i WebView2)."
+    homeTitle: "Start", newTab: "Nowa karta", newIncognito: "Incognito", newGroup: "Nowa grupa",
+    searchPlaceholder: "Szukaj lub wpisz adres... (Ctrl+L)", quickAccess: "Szybki dostęp",
+    servicesTitle: "Usługi OFOG", bookmarks: "Zakładki", history: "Historia",
+    groups: "Grupy", settings: "Ustawienia", openExternal: "Otwórz w przeglądarce systemu"
   }
 };
 
@@ -288,6 +296,7 @@ export function getLangMeta(code: LangCode): LanguageOption {
   return SUPPORTED_LANGUAGES.find((l) => l.code === code) ?? SUPPORTED_LANGUAGES[0];
 }
 
-export function getPhase1Strings(code: LangCode): Phase1Strings {
-  return DICT[code] ?? DICT.en;
+export function getStrings(code: LangCode): BrowserStrings {
+  if (code === "ar") return AR;
+  return { ...EN, ...(OVERRIDES[code] ?? {}) };
 }
