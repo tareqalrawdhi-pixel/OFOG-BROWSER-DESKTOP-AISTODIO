@@ -8,7 +8,7 @@ on:
 jobs:
   build-windows:
     runs-on: windows-latest
-    steps:  
+    steps:
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -30,11 +30,14 @@ jobs:
             Get-ChildItem -Path $srcRoot -Force | Where-Object { $_.Name -ne ".git" -and $_.Name -ne ".github" } | ForEach-Object {
               Copy-Item -Path $_.FullName -Destination . -Recurse -Force
             }
-          if (-not (Test-Path "src/components/HomeScreen.tsx")) {
+            if (-not (Test-Path "src/components/HomeScreen.tsx")) {
               throw "Missing src/components/HomeScreen.tsx after unpack!"
             }
-            (Get-Content "src/components/HomeScreen.tsx" -Raw).Replace("VpnKey", "KeyRound") | Set-Content "src/components/HomeScreen.tsx" -NoNewline -Encoding utf8NoBOM
-            (Get-Content "src/components/SidePanel.tsx" -Raw).Replace("VpnKey", "KeyRound") | Set-Content "src/components/SidePanel.tsx" -NoNewline -Encoding utf8NoBOM
+            if (Test-Path "src-tauri/src/browser/mod.rs") {
+              (Get-Content "src-tauri/src/browser/mod.rs" -Raw -Encoding UTF8).Replace("resolve_download_name(url, suggested)", "resolve_download_name(&url, suggested)") | Set-Content "src-tauri/src/browser/mod.rs" -NoNewline -Encoding utf8NoBOM
+            }
+            (Get-Content "src/components/HomeScreen.tsx" -Raw -Encoding UTF8).Replace("VpnKey", "KeyRound") | Set-Content "src/components/HomeScreen.tsx" -NoNewline -Encoding utf8NoBOM
+            (Get-Content "src/components/SidePanel.tsx" -Raw -Encoding UTF8).Replace("VpnKey", "KeyRound") | Set-Content "src/components/SidePanel.tsx" -NoNewline -Encoding utf8NoBOM
             Write-Host "Unpacked cleanly! Files in src:"
             Get-ChildItem -Path "src" -Recurse -File | ForEach-Object { Write-Host " - $($_.FullName)" }
           } else {
